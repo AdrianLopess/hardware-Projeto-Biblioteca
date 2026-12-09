@@ -1,20 +1,39 @@
 {
-    "usuarios": [
-        {
-            "id": "1", 
-            "nome": "Adrian", 
-            "adm": false, 
-            "email": "adrian@gmail.com", 
-            "senha": "adrian", 
-            "pendencias": "0"
+    "usuarios": [{
+            "id": 1,
+            "nome": "adrian",
+            "email": "adrianfd@gmail.com",
+            "senha": "$2y$10$E5hj03wzPWulHDNlVSHnfeqXYyEqG6SiyUEeboB9KFCAzxVDZ8fJO",
+            "adm": false,
+            "pendencias": 0,
+            "emprestimos": [
+                {
+                    "id" : 1,
+                    "nome" : "Dom Casmurro",
+                    "data_retirada" : "2026-12-01",
+                    "data_devolucao_prevista" : "2026-12-08",
+                    "data_devolucao_efetiva" : "2026-12-09",
+                    "atrasado" : true
+                }
+            ]
         },
         {
-            "id" : "2",
-            "nome" : "Jorge",
-            "adm" : false,
-            "email" : "jorge@gmail.com",
-            "senha" : "jorge1",
-            "pendencias" : "0"
+            "id": 2,
+            "nome": "adrian",
+            "email": "adrianf11d@gmail.com",
+            "senha": "$2y$10$FDUiWSZoeBFgJjZsC.nDKOtqzOvwMh5dwr8jn.698Ps9XHwLhKVvu",
+            "adm": false,
+            "pendencias": 0,
+            "emprestimos": []
+        },
+        {
+            "id": 3,
+            "nome": "adrian",
+            "email": "adrian@gmail.com",
+            "senha": "$2y$10$Fn0nMUZ0uPGR66dSEDCKDOoV.qHU6ZiZiNuaCeSHqt5RiNXsz0qH.",
+            "adm": true,
+            "pendencias": 0,
+            "emprestimos": []
         }
     ]
 }

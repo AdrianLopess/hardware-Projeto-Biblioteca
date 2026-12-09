@@ -1,6 +1,7 @@
 {
   "biblioteca": {
     "nome": "Biblioteca Central",
+    "intervalo_devolucao" : 7,
     "livros": [
       {
         "id": "1",
