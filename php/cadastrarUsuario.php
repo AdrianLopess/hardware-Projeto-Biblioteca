@@ -94,7 +94,7 @@ $novoUsuario = [
     "email" => $email,
     "senha" => password_hash($senha, PASSWORD_DEFAULT),
     "adm" => false,
-    "pendencias" => 0
+    "emprestimos" => []
 ];
 $usuarios[] = $novoUsuario;
 $dados = [

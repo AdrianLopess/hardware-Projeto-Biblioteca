@@ -1,11 +1,11 @@
 {
-    "usuarios": [{
+    "usuarios": [
+        {
             "id": 1,
             "nome": "adrian",
             "email": "adrianfd@gmail.com",
             "senha": "$2y$10$E5hj03wzPWulHDNlVSHnfeqXYyEqG6SiyUEeboB9KFCAzxVDZ8fJO",
             "adm": false,
-            "pendencias": 0,
             "emprestimos": [
                 {
                     "id" : 1,
@@ -23,7 +23,6 @@
             "email": "adrianf11d@gmail.com",
             "senha": "$2y$10$FDUiWSZoeBFgJjZsC.nDKOtqzOvwMh5dwr8jn.698Ps9XHwLhKVvu",
             "adm": false,
-            "pendencias": 0,
             "emprestimos": []
         },
         {
@@ -32,7 +31,6 @@
             "email": "adrian@gmail.com",
             "senha": "$2y$10$Fn0nMUZ0uPGR66dSEDCKDOoV.qHU6ZiZiNuaCeSHqt5RiNXsz0qH.",
             "adm": true,
-            "pendencias": 0,
             "emprestimos": []
         }
     ]

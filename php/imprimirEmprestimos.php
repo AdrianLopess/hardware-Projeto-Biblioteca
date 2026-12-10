@@ -19,12 +19,20 @@ $emprestimos = [];
 $emprestimosUsuario = [];
 $encontrado = false;
 foreach ($usuarios as $indice => $usuario) {
+    if(!isset($usuarios[$indice]['emprestimos']) || !is_array($usuarios))
     $emprestimosUsuario = $usuarios[$indice]['emprestimos'];
-    $emprestimos[]= [
-        "id" => $usuarios[$indice]["id"],
-        "nome"=> $emprestimosUsuario["nome"],
-        "emprestimos" => $emprestimosUsuario
-    ];
+    foreach($emprestimosUsuario as $item){
+        $emprestimos[]= [
+            "id" => $usuario["id"],
+            "nome"=> $usuario["nome"],
+            "idLivro" => $item['id'],
+            "titulo" => $item['nome'],
+            "data_retirada" => $item['data_retirada'],
+            "data_devolucao_prevista" => $item['data_devolucao_prevista'],
+            "data_devolucao_efetiva" => $item['data_devolucao_efetiva'],
+            "atrasado" => $item['atrasado']
+        ];
+    }
 }
 http_response_code(200);
 echo json_encode([
