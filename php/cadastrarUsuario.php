@@ -120,8 +120,9 @@ $_SESSION['usuario_id'] = $id;
 $_SESSION['usuario_nome'] = $nome;
 $_SESSION['usuario_adm'] = $adm;
 
-
+http_response_code(201);
 echo json_encode([
     "sucesso" => true,
-    "mensagem" => "Cadastro realizado com sucesso!"
+    "mensagem" => "Cadastro realizado com sucesso!",
+    "adm" => $adm
 ]);

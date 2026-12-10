@@ -17,7 +17,7 @@ if (!isset($_SESSION['usuario_id'])) {
 }
 http_response_code(200);
 echo json_encode([
-    "autenticado" => true,
+    "sucesso" => true,
     "usuario" => $_SESSION['usuario_nome'],
     "adm" => $_SESSION["usuario_adm"]
 ]);

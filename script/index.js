@@ -323,7 +323,7 @@ const emprestimo = () => {
     window.location.href = "pages/auth.html";
 }
 const verificarSessao = async() => {
-    fetch("../php/verificarSessao.php")
+    fetch("php/verificarSessao.php")
         .then((resposta) => {
             if (!resposta.ok) {
                 throw new Error("Erro HTTP: " + resposta.status);
@@ -341,7 +341,7 @@ const verificarSessao = async() => {
                     return;
                 }
                 console.log(resposta.mensagem);
-                window.location.href = "usuarioAutenticado.html";
+                window.location.href = "pages/usuarioLogado.html";
             }
         })
         .catch((erro) => {

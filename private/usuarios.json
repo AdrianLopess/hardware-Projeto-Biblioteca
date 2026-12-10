@@ -8,12 +8,12 @@
             "adm": false,
             "emprestimos": [
                 {
-                    "id" : 1,
-                    "nome" : "Dom Casmurro",
-                    "data_retirada" : "2026-12-01",
-                    "data_devolucao_prevista" : "2026-12-08",
-                    "data_devolucao_efetiva" : "2026-12-09",
-                    "atrasado" : true
+                    "id": 1,
+                    "nome": "Dom Casmurro",
+                    "data_retirada": "2026-12-01",
+                    "data_devolucao_prevista": "2026-12-08",
+                    "data_devolucao_efetiva": "2026-12-09",
+                    "atrasado": true
                 }
             ]
         },
@@ -31,6 +31,14 @@
             "email": "adrian@gmail.com",
             "senha": "$2y$10$Fn0nMUZ0uPGR66dSEDCKDOoV.qHU6ZiZiNuaCeSHqt5RiNXsz0qH.",
             "adm": true,
+            "emprestimos": []
+        },
+        {
+            "id": 4,
+            "nome": "adrian",
+            "email": "adri111anfd@gmail.com",
+            "senha": "$2y$10$upCWWf6b7SCss.qYi2QK6.nFk3vQ2He.eurOOoDw0MtKJ30qQLwk2",
+            "adm": false,
             "emprestimos": []
         }
     ]

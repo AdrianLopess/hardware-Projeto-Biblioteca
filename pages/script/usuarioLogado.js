@@ -365,7 +365,8 @@ const verificarSessao = async () => {
                     return;
                 }
                 console.log(resposta.mensagem);
-                window.location.href = "usuarioAutenticado.html";
+                window.location.href = "pages/usuarioLogado.html";
+                return;
             }
         })
         .catch((erro) => {
