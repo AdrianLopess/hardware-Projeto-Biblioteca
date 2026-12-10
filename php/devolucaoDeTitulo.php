@@ -67,7 +67,7 @@ foreach ($usuarios as $usuario) {
             if ($emprestimo['id'] == $idLivro) {
                 $emprestimoEncontrado = true;
 
-                $emprestimo["data_devolucao_efetiva"] = date('Y-m-d');
+                $emprestimo["data_devolucao_efetiva"] = (new DateTimeImmutable())->format("Y-m-d");
                 if ($emprestimo['data_devolucao_efetiva'] > $emprestimo['data_devolucao_prevista']) {
                     $emprestimo['atrasado'] = true;
 
@@ -96,4 +96,6 @@ if ($userEncontrado == false || $emprestimoEncontrado == false) {
         "sucesso" => false,
         "mensagem" => "Dados nao encontrados"
     ]);
+    flock($fp, LOCK_UN);
+    fclose($fp);
 }

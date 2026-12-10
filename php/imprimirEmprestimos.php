@@ -17,10 +17,16 @@ if (
 $usuarios = $usuarios["usuarios"];
 $emprestimos = [];
 $emprestimosUsuario = [];
-$encontrado = false;
-foreach ($usuarios as $indice => $usuario) {
-    if(!isset($usuarios[$indice]['emprestimos']) || !is_array($usuarios))
-    $emprestimosUsuario = $usuarios[$indice]['emprestimos'];
+foreach ($usuarios as $usuario) {
+    if(!isset($usuario['emprestimos']) || !is_array($usuario['emprestimos'])){
+        http_response_code(500);
+        echo json_encode([
+            "sucesso" => false,
+            "mensagem" => "Formato de arquivo invalido"
+        ]);
+        exit;
+    }
+    $emprestimosUsuario = $usuario['emprestimos'];
     foreach($emprestimosUsuario as $item){
         $emprestimos[]= [
             "id" => $usuario["id"],

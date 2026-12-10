@@ -4,13 +4,17 @@ header("Content-Type: application/json");
 if(session_status() === PHP_SESSION_NONE){
     session_start();
 }
+if(!isset($_SESSION['usuario_id']) || !isset($_POST['id'])){
+    http_response_code(404);
+    echo json_encode([
+        "sucesso" => false,
+        "mensagem" => "Dados necessarios nao foram encontrados"
+    ]);
+    exit;
+}
 
 $id = $_SESSION['usuario_id'];
 $idLivro = $_POST['id'];
-
-
-$livros = json_decode(file_get_contents(TITULOS_JSON), true);
-$usuarios = json_decode(file_get_contents(USUARIOS_JSON), true);
 
 
 $arquivo = USUARIOS_JSON;
@@ -80,10 +84,31 @@ if (!$fp1 || !flock($fp1, LOCK_EX)) {
 }
 $conteudoLivro = stream_get_contents($fp1);
 $dadosLivro = ($conteudoLivro === '')
-    ? ["usuarios" => []]
+    ? ["biblioteca" => []]
     : json_decode($conteudoLivro, true);
+if(!is_array($dadosLivro || !isset($dadosLivro['biblioteca']) || !is_array($dadosLivro['biblioteca']) )){
+    flock($fp, LOCK_UN);
+    fclose($fp);
 
-if (!is_array($dadosLivro) || !isset($dadosLivro['usuarios']) || !is_array($dadosLivro['usuarios'])) {
+    flock($fp1, LOCK_UN);
+    fclose($fp1);
+
+    http_response_code(500);
+
+    echo json_encode([
+        "sucesso" => false,
+        "mensagem" => "Formato de arquivo inválido"
+    ]);
+
+    exit;
+}
+$dadosLivro = $dadosLivro['biblioteca'];
+$intervaloDevolucao = intval($dadosLivro['intervalo_devolucao']);
+
+if (!is_array($dadosLivro) || !isset($dadosLivro['livros']) || !is_array($dadosLivro['livros'])) {
+    flock($fp, LOCK_UN);
+    fclose($fp);
+
     flock($fp1, LOCK_UN);
     fclose($fp1);
 
@@ -97,8 +122,11 @@ if (!is_array($dadosLivro) || !isset($dadosLivro['usuarios']) || !is_array($dado
     exit;
 }
 
-$livros = $dadosLivro['usuarios'];
+$livros = $dadosLivro['livros'];
 if (!is_array($livros)) {
+    flock($fp, LOCK_UN);
+    fclose($fp);
+
     flock($fp1, LOCK_UN);
     fclose($fp1);
 
@@ -122,7 +150,22 @@ foreach($usuarios as $indice => $usuario){
 foreach($livros as $livro){
     if($idLivro == $livro["id"]){
         $livroEncontrado = true;
+        if(intval($livro['copias_disponiveis']) < 1){
+            http_response_code(400);
+            echo json_encode([
+                "sucesso" => false,
+                "mensagem" => "Copias insuficientes para realizar emprestimo"
+            ]);
+
+            flock($fp, LOCK_UN);
+            fclose($fp);
+
+            flock($fp1, LOCK_UN);
+            fclose($fp1);
+            exit;
+        }
         $nomeLivro = $livro["nome"];
+        $livro['copias_disponiveis'] = intval($livro['copias_disponiveis']) -1;
     }
 }
 if(!$userEncontrado || !$livroEncontrado){
@@ -131,10 +174,15 @@ if(!$userEncontrado || !$livroEncontrado){
         "sucesso" => false,
         "mensagem" => "Dados nao encontrados"
     ]);
+    flock($fp, LOCK_UN);
+    fclose($fp);
+
+    flock($fp1, LOCK_UN);
+    fclose($fp1);
     exit;
 }
 $data = new DateTimeImmutable();
-$data = $data->modify("+7 days");
+$data = $data->modify("+$intervaloDevolucao days")->format("Y-m-d");
 $usuarios[$indexUser]['emprestimos'][] = [
     "id" => $idLivro,
     "nome"=> $nomeLivro,
@@ -157,6 +205,23 @@ fwrite($fp, $json);
 
 flock($fp, LOCK_UN);
 fclose($fp);
+
+$dadosLivro = [
+    "biblioteca" => [
+    "nome"=> "Biblioteca Central",
+    "intervalo_devolucao" => $intervaloDevolucao,
+    "livros" => $livros
+    ]
+];
+
+$json = json_encode(
+    $dadosLivro,
+    JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
+);
+rewind($fp1);
+ftruncate($fp1, 0);
+fwrite($fp1, $json);
+ 
 flock($fp1, LOCK_UN);
 fclose($fp1);
 

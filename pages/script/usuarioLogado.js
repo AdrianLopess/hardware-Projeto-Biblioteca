@@ -447,19 +447,32 @@ const listarEmprestimosUsuario = (emprestimos) => {
             span.textContent = "Situacao: ";
             divSpan.append(span);
             span = document.createElement("span");
-            let situacao = "atrasado" ? emprestimo.atrasado : "em dia";
+            let situacao = emprestimo.atrasado ? "atrasado" : "em dia";
             span.textContent = situacao;
             divSpan.append(span);
             div.append(divSpan);
+            div.classList.add(situacao);
 
             let button = document.createElement("button");
             button.type = "button";
             button.textContent = "Devolver";
+            button.classList.add("devolver");
             div.append(button);
             button.addEventListener("click", (e) => {
                 e.stopPropagation();
                 devolver(emprestimo);
             })
+
+            button = document.createElement("button");
+            button.type="button";
+            button.textContent="Estender prazo";
+            button.classList.add("estender");
+            div.append(button);
+            button.addEventListener("click", (e)=>{
+                e.stopPropagation();
+                estenderPrazo(emprestimo);
+            })
+
         })
     }
 }
@@ -481,6 +494,32 @@ const devolver = async(emprestimo)=>{
                 console.log(resposta.mensagem);
                 imprimirEmprestimosUsuario();
             }
+        })
+        .catch((erro)=>{
+            console.error(erro);
+        })
+}
+const estenderPrazo = async(emprestimo)=>{
+    fetch("../php/estenderPrazo.php",{
+        method: "POST",
+        body: JSON.stringify(emprestimo)
+    })
+        .then((resposta)=>{
+            if(!resposta.ok){
+                throw new Error("Erro HTTP: "+resposta.status);
+            }
+            return resposta.text();
+        })
+        .then((texto)=>{
+            console.log("Resposta do PHP: ",texto);
+            const resposta = JSON.parse(texto);
+            console.log(resposta);
+            if(resposta.sucesso){
+                console.log(resposta.mensagem);
+            }
+        })
+        .catch((erro)=>{
+            console.error(erro);
         })
 }
 verificarSessao();
