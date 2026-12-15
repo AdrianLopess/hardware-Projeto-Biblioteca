@@ -118,11 +118,11 @@ session_regenerate_id(true);
 
 $_SESSION['usuario_id'] = $id;
 $_SESSION['usuario_nome'] = $nome;
-$_SESSION['usuario_adm'] = $adm;
+$_SESSION['usuario_adm'] = $novoUsuario['adm'];
 
 http_response_code(201);
 echo json_encode([
     "sucesso" => true,
     "mensagem" => "Cadastro realizado com sucesso!",
-    "adm" => $adm
+    "adm" => $novoUsuario['adm']
 ]);

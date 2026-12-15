@@ -16,7 +16,6 @@ if (
 }
 $usuarios = $usuarios["usuarios"];
 $emprestimos = [];
-$emprestimosUsuario = [];
 foreach ($usuarios as $usuario) {
     if(!isset($usuario['emprestimos']) || !is_array($usuario['emprestimos'])){
         http_response_code(500);

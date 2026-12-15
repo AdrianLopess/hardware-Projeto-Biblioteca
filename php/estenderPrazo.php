@@ -16,7 +16,7 @@ $id = $_SESSION['usuario_id'];
 $idLivro = $_POST['id'];
 
 $arquivo = USUARIOS_JSON;
-$fp = fopen($arquivo);
+$fp = fopen($arquivo, "c+");
 
 if (!$fp || !flock($fp, LOCK_EX)) {
     if ($fp) {
@@ -74,7 +74,7 @@ if (!$fp1 || !flock($fp1, LOCK_EX)) {
 
     echo json_encode([
         "sucesso" => false,
-        "mensagem" => "Erro ao acessar o de titulos"
+        "mensagem" => "Erro ao acessar arquivo de titulos"
     ]);
 
     exit;
@@ -133,7 +133,7 @@ if(!$userEncontrado || !$livroEncontrado){
     exit;
 }
 $dados = [
-    "usuarios" => usuarios
+    "usuarios" => $usuarios
 ];
 $json = json_encode(
     $dados,
@@ -141,7 +141,7 @@ $json = json_encode(
 );
 rewind($fp);
 ftruncate($fp, 0);
-fwrite($fp, $dados);
+fwrite($fp, $json);
 
 flock($fp, LOCK_UN);
 fclose($fp);
